@@ -1,0 +1,70 @@
+# docker-compose.yml
+
+services:
+  # ── PostgreSQL ──────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: vestiar-db
+    environment:
+      POSTGRES_DB: vestiar
+      POSTGRES_USER: vestiar
+      POSTGRES_PASSWORD: vestiar
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../database/migrations/001_initial.sql:/docker-entrypoint-initdb.d/001_initial.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vestiar"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── Node.js API Service ─────────────────────────────────────────────────────
+  api:
+    build:
+      context: ../backend/api_service
+      dockerfile: Dockerfile
+    container_name: vestiar-api
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgresql://vestiar:vestiar@postgres:5432/vestiar
+      JWT_SECRET: vestiar-dev-secret-change-in-production
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ../backend/api_service/src:/app/src
+
+  # ── Python AI Service ───────────────────────────────────────────────────────
+  ai:
+    build:
+      context: ../backend/ai_service
+      dockerfile: Dockerfile
+    container_name: vestiar-ai
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+      RECONSTRUCTION_MODEL: parametric
+      TRYON_MODEL: demo
+
+  # ── Frontend (dev) ──────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: vestiar-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:3001
+      VITE_AI_URL: http://localhost:8000
+    depends_on:
+      - api
+      - ai
+
+volumes:
+  postgres_data:

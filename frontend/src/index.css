@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    @apply bg-navy-900 text-white font-sans antialiased;
+    margin: 0;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-navy-800; }
+  ::-webkit-scrollbar-thumb { @apply bg-electric-dim rounded-full; }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  .btn-primary {
+    @apply bg-electric-blue text-navy-900 font-semibold px-6 py-3 rounded-xl
+           hover:bg-cyan-accent transition-all duration-200 active:scale-95;
+  }
+  .btn-secondary {
+    @apply glass text-white font-medium px-6 py-3 rounded-xl
+           hover:bg-white/10 transition-all duration-200 active:scale-95;
+  }
+  .card {
+    @apply glass rounded-2xl p-6;
+  }
+  .input {
+    @apply glass w-full px-4 py-3 rounded-xl text-white placeholder-white/40
+           focus:outline-none focus:ring-2 focus:ring-electric-blue/50 transition-all;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+/* Camera grid overlay */
+.camera-grid {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Perspective grid floor */
+.perspective-grid {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.2) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(400px) rotateX(60deg);
+  transform-origin: bottom center;
+}
