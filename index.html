@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Fitting Room</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<header><h1>Virtual Fitting Room</h1><p>Scan, try on, find your size. Photos and video stay on your device.</p></header>
+<main>
+<section class="panel">
+  <h2>1. Scan your body</h2>
+  <label>Your height (cm)<input id="height" type="number" min="120" max="220" value="170"></label>
+  <p class="hint">Fitted clothes, plain background, camera at waist height, arms slightly away from the body.</p>
+  <label>Front photo<input id="front" type="file" accept="image/*"></label>
+  <label>Side photo (recommended)<input id="side" type="file" accept="image/*"></label>
+  <label>Back photo (optional)<input id="back" type="file" accept="image/*"></label>
+  <button id="scanPhotos" class="scanBtn primary">Measure from photos</button>
+  <label>Or upload a video of a slow full turn<input id="videoFile" class="scanBtn" type="file" accept="video/*"></label>
+  <button id="record" class="scanBtn">Record with camera</button>
+  <video id="preview" muted playsinline hidden></video>
+  <p id="scanStatus" class="status" role="status">Sample body loaded. Scan to use your own.</p>
+  <h3>Measurements</h3>
+  <div id="measures" class="grid"></div>
+</section>
+
+<section class="stage">
+  <div id="viewer"></div>
+  <div id="arStage" hidden>
+    <div class="mirror"><video id="arVideo" muted playsinline></video><canvas id="arCanvas"></canvas></div>
+    <p id="arStatus" class="status"></p>
+  </div>
+  <div id="mirrorStage" hidden>
+    <canvas id="mirrorCanvas"></canvas><video id="mirrorVideo" muted playsinline hidden></video>
+    <p id="mirrorStatus" class="status" role="status"></p>
+    <p class="hint">Shows your real image with the chosen colour and fabric on the clothes you are wearing. It does not change their cut or size; use the 3D view and fit table for that.</p>
+  </div>
+  <div class="bar primaryBar">
+    <button id="mirrorBtn" class="primary">Mirror: live camera</button>
+    <label class="check">or use my photo<input id="mirrorPhoto" type="file" accept="image/*"></label>
+    <button id="mirrorClose" hidden>Back to 3D</button>
+  </div>
+  <div class="bar">
+    <button data-view="0">Front</button><button data-view="1.5708">Side</button><button data-view="3.1416">Back</button>
+    <label class="check"><input id="heat" type="checkbox"> Fit map</label>
+    <button id="arBtn" class="primary">Start live AR</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>2. Choose a garment</h2>
+  <label>Garment<select id="garment"></select></label>
+  <label>Fabric<select id="fabric"></select></label>
+  <label>Pattern<select id="pattern"></select></label>
+  <label>Colour<input id="color" type="color" value="#2b4c7e"></label>
+  <label>Or upload a fabric swatch<input id="swatch" type="file" accept="image/*"></label>
+  <h2>3. Size and fit</h2>
+  <label>How you like it<select id="pref"><option value="slim">Slim</option><option value="regular" selected>Regular</option><option value="relaxed">Relaxed</option></select></label>
+  <div id="sizes" class="sizes"></div>
+  <p id="advice" class="advice" role="status"></p>
+  <table><thead><tr><th>Area</th><th>You</th><th>Garment</th><th>Ease</th><th>Fit</th></tr></thead><tbody id="fitRows"></tbody></table>
+  <p class="hint">Sizes use sample charts. Estimates, not tailor measurements.</p>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

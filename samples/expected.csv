@@ -1,0 +1,4 @@
+person,height,chest,waist,hip,shoulder,arm,inseam,tshirt_size,shirt_size,hoodie_size,dress_size,jeans_size
+person_A,162,86,70,94,38,54,74,XS,XS,XS,S,S
+person_B,170,94,80,98,42,58,78,M,M,M,L,M
+person_C,182,110,98,108,48,64,83,XXL,XXL,XL,XXL,XXL

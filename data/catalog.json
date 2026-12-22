@@ -1,0 +1,400 @@
+{
+ "note": "SAMPLE size charts (cm, garment measurements). Replace with your brand data.",
+ "garments": [
+  {
+   "id": "tshirt",
+   "name": "T-shirt",
+   "type": "top",
+   "sleeve": "short",
+   "stretch": 0.06,
+   "rules": {
+    "chest": {
+     "body": "chest",
+     "min": 2,
+     "ideal": 8,
+     "max": 16,
+     "weight": 1.5
+    },
+    "waist": {
+     "body": "waist",
+     "min": 2,
+     "ideal": 14,
+     "max": 28,
+     "weight": 0.5
+    },
+    "shoulder": {
+     "body": "shoulder",
+     "min": -2,
+     "ideal": 1,
+     "max": 5,
+     "weight": 1
+    }
+   },
+   "sizes": {
+    "XS": {
+     "chest": 90,
+     "waist": 86,
+     "hip": 90,
+     "shoulder": 41.0,
+     "length": 66,
+     "sleeve": 20
+    },
+    "S": {
+     "chest": 96,
+     "waist": 92,
+     "hip": 96,
+     "shoulder": 42.8,
+     "length": 68,
+     "sleeve": 21
+    },
+    "M": {
+     "chest": 102,
+     "waist": 98,
+     "hip": 102,
+     "shoulder": 44.6,
+     "length": 70,
+     "sleeve": 22
+    },
+    "L": {
+     "chest": 108,
+     "waist": 104,
+     "hip": 108,
+     "shoulder": 46.4,
+     "length": 72,
+     "sleeve": 23
+    },
+    "XL": {
+     "chest": 114,
+     "waist": 110,
+     "hip": 114,
+     "shoulder": 48.2,
+     "length": 74,
+     "sleeve": 24
+    },
+    "XXL": {
+     "chest": 120,
+     "waist": 116,
+     "hip": 120,
+     "shoulder": 50.0,
+     "length": 76,
+     "sleeve": 25
+    }
+   }
+  },
+  {
+   "id": "shirt",
+   "name": "Formal shirt",
+   "type": "top",
+   "sleeve": "long",
+   "stretch": 0.02,
+   "rules": {
+    "chest": {
+     "body": "chest",
+     "min": 6,
+     "ideal": 10,
+     "max": 18,
+     "weight": 1.5
+    },
+    "waist": {
+     "body": "waist",
+     "min": 4,
+     "ideal": 13,
+     "max": 24,
+     "weight": 1
+    },
+    "shoulder": {
+     "body": "shoulder",
+     "min": -1,
+     "ideal": 1,
+     "max": 4,
+     "weight": 1
+    },
+    "sleeve": {
+     "body": "arm",
+     "min": -3,
+     "ideal": 2,
+     "max": 6,
+     "weight": 0.5
+    }
+   },
+   "sizes": {
+    "XS": {
+     "chest": 92,
+     "waist": 82,
+     "hip": 92,
+     "shoulder": 41.0,
+     "length": 72,
+     "sleeve": 58
+    },
+    "S": {
+     "chest": 98,
+     "waist": 88,
+     "hip": 98,
+     "shoulder": 42.8,
+     "length": 74,
+     "sleeve": 59
+    },
+    "M": {
+     "chest": 104,
+     "waist": 94,
+     "hip": 104,
+     "shoulder": 44.6,
+     "length": 76,
+     "sleeve": 60
+    },
+    "L": {
+     "chest": 110,
+     "waist": 100,
+     "hip": 110,
+     "shoulder": 46.4,
+     "length": 78,
+     "sleeve": 61
+    },
+    "XL": {
+     "chest": 116,
+     "waist": 106,
+     "hip": 116,
+     "shoulder": 48.2,
+     "length": 80,
+     "sleeve": 62
+    },
+    "XXL": {
+     "chest": 122,
+     "waist": 112,
+     "hip": 122,
+     "shoulder": 50.0,
+     "length": 82,
+     "sleeve": 63
+    }
+   }
+  },
+  {
+   "id": "hoodie",
+   "name": "Hoodie",
+   "type": "top",
+   "sleeve": "long",
+   "hood": true,
+   "stretch": 0.08,
+   "rules": {
+    "chest": {
+     "body": "chest",
+     "min": 8,
+     "ideal": 18,
+     "max": 30,
+     "weight": 1.5
+    },
+    "shoulder": {
+     "body": "shoulder",
+     "min": 0,
+     "ideal": 6,
+     "max": 12,
+     "weight": 0.6
+    },
+    "sleeve": {
+     "body": "arm",
+     "min": -3,
+     "ideal": 3,
+     "max": 8,
+     "weight": 0.5
+    }
+   },
+   "sizes": {
+    "XS": {
+     "chest": 102,
+     "waist": 94,
+     "hip": 92,
+     "shoulder": 46.0,
+     "length": 66,
+     "sleeve": 58
+    },
+    "S": {
+     "chest": 108,
+     "waist": 100,
+     "hip": 98,
+     "shoulder": 47.8,
+     "length": 68,
+     "sleeve": 59
+    },
+    "M": {
+     "chest": 114,
+     "waist": 106,
+     "hip": 104,
+     "shoulder": 49.6,
+     "length": 70,
+     "sleeve": 60
+    },
+    "L": {
+     "chest": 120,
+     "waist": 112,
+     "hip": 110,
+     "shoulder": 51.4,
+     "length": 72,
+     "sleeve": 61
+    },
+    "XL": {
+     "chest": 126,
+     "waist": 118,
+     "hip": 116,
+     "shoulder": 53.2,
+     "length": 74,
+     "sleeve": 62
+    },
+    "XXL": {
+     "chest": 132,
+     "waist": 124,
+     "hip": 122,
+     "shoulder": 55.0,
+     "length": 76,
+     "sleeve": 63
+    }
+   }
+  },
+  {
+   "id": "dress",
+   "name": "A-line dress",
+   "type": "dress",
+   "sleeve": "short",
+   "stretch": 0.03,
+   "rules": {
+    "chest": {
+     "body": "chest",
+     "min": 2,
+     "ideal": 6,
+     "max": 12,
+     "weight": 1.5
+    },
+    "waist": {
+     "body": "waist",
+     "min": 1,
+     "ideal": 5,
+     "max": 12,
+     "weight": 1.5
+    },
+    "hip": {
+     "body": "hip",
+     "min": 2,
+     "ideal": 10,
+     "max": 30,
+     "weight": 1
+    }
+   },
+   "sizes": {
+    "XS": {
+     "chest": 84,
+     "waist": 68,
+     "hip": 96,
+     "shoulder": 36.0,
+     "length": 96.0,
+     "sleeve": 15.0
+    },
+    "S": {
+     "chest": 90,
+     "waist": 74,
+     "hip": 102,
+     "shoulder": 37.2,
+     "length": 97.5,
+     "sleeve": 15.5
+    },
+    "M": {
+     "chest": 96,
+     "waist": 80,
+     "hip": 108,
+     "shoulder": 38.4,
+     "length": 99.0,
+     "sleeve": 16.0
+    },
+    "L": {
+     "chest": 102,
+     "waist": 86,
+     "hip": 114,
+     "shoulder": 39.6,
+     "length": 100.5,
+     "sleeve": 16.5
+    },
+    "XL": {
+     "chest": 108,
+     "waist": 92,
+     "hip": 120,
+     "shoulder": 40.8,
+     "length": 102.0,
+     "sleeve": 17.0
+    },
+    "XXL": {
+     "chest": 114,
+     "waist": 98,
+     "hip": 126,
+     "shoulder": 42.0,
+     "length": 103.5,
+     "sleeve": 17.5
+    }
+   }
+  },
+  {
+   "id": "jeans",
+   "name": "Jeans",
+   "type": "bottom",
+   "stretch": 0.03,
+   "rules": {
+    "waist": {
+     "body": "waist",
+     "min": -1,
+     "ideal": 2,
+     "max": 6,
+     "weight": 1.5
+    },
+    "hip": {
+     "body": "hip",
+     "min": 1,
+     "ideal": 5,
+     "max": 12,
+     "weight": 1.5
+    },
+    "inseam": {
+     "body": "inseam",
+     "min": -5,
+     "ideal": 0,
+     "max": 6,
+     "weight": 0.4
+    }
+   },
+   "sizes": {
+    "XS": {
+     "waist": 68,
+     "hip": 88,
+     "thigh": 52,
+     "inseam": 76
+    },
+    "S": {
+     "waist": 74,
+     "hip": 94,
+     "thigh": 55,
+     "inseam": 77
+    },
+    "M": {
+     "waist": 80,
+     "hip": 100,
+     "thigh": 58,
+     "inseam": 78
+    },
+    "L": {
+     "waist": 86,
+     "hip": 106,
+     "thigh": 61,
+     "inseam": 79
+    },
+    "XL": {
+     "waist": 92,
+     "hip": 112,
+     "thigh": 64,
+     "inseam": 80
+    },
+    "XXL": {
+     "waist": 98,
+     "hip": 118,
+     "thigh": 67,
+     "inseam": 81
+    }
+   }
+  }
+ ]
+}

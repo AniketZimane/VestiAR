@@ -1,0 +1,29 @@
+{
+ "person_A": {
+  "height": 162,
+  "chest": 86,
+  "waist": 70,
+  "hip": 94,
+  "shoulder": 38,
+  "arm": 54,
+  "inseam": 74
+ },
+ "person_B": {
+  "height": 170,
+  "chest": 94,
+  "waist": 80,
+  "hip": 98,
+  "shoulder": 42,
+  "arm": 58,
+  "inseam": 78
+ },
+ "person_C": {
+  "height": 182,
+  "chest": 110,
+  "waist": 98,
+  "hip": 108,
+  "shoulder": 48,
+  "arm": 64,
+  "inseam": 83
+ }
+}
