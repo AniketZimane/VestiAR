@@ -62,3 +62,65 @@ test('retexture changes only clothing pixels and keeps shading', async () => {
   assert.ok(frame.data[2] > frame.data[6], 'lit fold stays brighter');
   assert.deepEqual([...frame.data.slice(8, 11)], [90, 60, 50]);
 });
+
+test('reads product pictures from a shop page', async () => {
+  const { parseProduct } = await import('../lib/product.js');
+  const p = parseProduct(`<meta property="og:image" content="/a.jpg?x=1&amp;y=2">
+    <script type="application/ld+json">{"@type":"Product","name":"Blue Kurta","image":["https://cdn.shop.test/k.jpg"]}</script>`, 'https://shop.test/p/1');
+  assert.equal(p.title, 'Blue Kurta');
+  assert.deepEqual(p.images, ['https://cdn.shop.test/k.jpg', 'https://shop.test/a.jpg?x=1&y=2']);
+});
+
+test('refuses internal addresses', async () => {
+  const { isPublicAddress, safeGet } = await import('../lib/fetch.js');
+  for (const ip of ['127.0.0.1', '10.1.2.3', '169.254.169.254', '192.168.0.5', '::1', '::ffff:127.0.0.1', 'fd00::1']) assert.equal(isPublicAddress(ip), false, ip);
+  assert.equal(isPublicAddress('8.8.8.8'), true);
+  await assert.rejects(safeGet('http://localhost/x'), /not allowed/);
+  await assert.rejects(safeGet('file:///etc/passwd'));
+});
+
+test('AI try-on always uses the strict content filter', async () => {
+  const { tryonRequest } = await import('../lib/api.js');
+  const img = 'data:image/jpeg;base64,AA';
+  const r = tryonRequest({ person: img, garment: img, category: 'tops', moderation_level: 'none' });
+  assert.equal(r.inputs.moderation_level, 'conservative');
+});
+
+function flatLay(w, h, rects) {
+  const data = new Uint8ClampedArray(w * h * 4);
+  for (const [x0, y0, x1, y1] of rects) for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) data.set([200, 0, 0, 255], (y * w + x) * 4);
+  return { data, width: w, height: h };
+}
+
+test('finds sleeves on tops and two legs on trousers', async () => {
+  const { analyse } = await import('../js/warp.js');
+  const tee = analyse(flatLay(200, 200, [[50, 0, 150, 200], [0, 0, 50, 60], [150, 0, 200, 60]]), 'top');
+  assert.ok(tee.sleeves[0] && tee.sleeves[1]);
+  assert.deepEqual(tee.body, [50, 149]);
+  const jeans = analyse(flatLay(100, 200, [[10, 0, 90, 60], [10, 60, 40, 200], [60, 60, 90, 200]]), 'bottom');
+  assert.equal(jeans.skirt, false);
+});
+
+test('a looser garment renders wider', async () => {
+  const { analyse, buildMesh, render } = await import('../js/warp.js');
+  const g = flatLay(100, 150, [[0, 0, 100, 150]]), info = analyse(g, 'top');
+  const lm = Array.from({ length: 33 }, () => ({ x: .5, y: .5, z: 0 }));
+  for (const [i, x, y] of [[12, .4, .3], [11, .6, .3], [24, .43, .6], [23, .57, .6], [14, .35, .45], [13, .65, .45], [16, .32, .58], [15, .68, .58]]) lm[i] = { x, y, z: 0 };
+  const paint = ease => render({ width: 300, height: 300, data: new Uint8ClampedArray(360000) }, g, buildMesh(info, lm, 300, 300, { ease }));
+  assert.ok(paint(1.3) > paint(1) && paint(1) > 500);
+});
+
+test('cuts a shirt off at the belt in a shop photo', async () => {
+  const { waistline } = await import('../js/worn.js');
+  const g = flatLay(100, 200, [[20, 20, 80, 200]]);
+  for (let y = 120; y < 200; y++) for (let x = 20; x < 80; x++) g.data.set([20, 20, 20, 255], (y * 100 + x) * 4);
+  assert.equal(waistline(g, 50, 20, 30, 130), 120);
+});
+
+test('keeps the body upright when the webcam cannot see the hips', async () => {
+  const { steadyPose } = await import('../js/worn.js');
+  const lm = Array.from({ length: 33 }, () => ({ x: .9, y: 1.6, z: 0, visibility: .1 }));
+  lm[11] = { x: .65, y: .6, visibility: 1 }; lm[12] = { x: .35, y: .6, visibility: 1 };
+  const out = steadyPose(lm, 960, 540);
+  assert.ok(out[23].y > .6 && Math.abs((out[23].x + out[24].x) / 2 - .5) < .01);
+});

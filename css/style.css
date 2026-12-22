@@ -27,3 +27,10 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
 .primaryBar{margin-bottom:8px}.primaryBar .primary{margin-left:0}
 #preview{width:100%;border-radius:10px;transform:scaleX(-1)}
 @media(max-width:1000px){main{grid-template-columns:1fr}.stage{position:static;order:-1}#viewer{height:60vh}}
+.linkPanel{margin:0 14px 14px}
+.linkGrid{display:grid;grid-template-columns:1fr 1fr 2fr;gap:16px;align-items:start}
+#linkThumbs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#linkThumbs button{padding:3px}#linkThumbs img{width:70px;height:90px;object-fit:contain;display:block}
+#linkCut{display:block;max-width:100%;max-height:180px;margin-bottom:8px}
+#linkCanvas{width:100%;max-height:75vh;object-fit:contain;background:#eee;border-radius:10px}
+.consent input{display:inline;width:auto;margin-right:6px}
+@media(max-width:1000px){.linkGrid{grid-template-columns:1fr}}

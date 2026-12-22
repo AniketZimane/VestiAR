@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { handleApi } from './lib/api.js';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm' };
@@ -10,7 +11,9 @@ const port = process.env.PORT || 8080;
 
 createServer(async (req, res) => {
   try {
-    let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    const url = new URL(req.url, 'http://x');
+    if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
+    let path = decodeURIComponent(url.pathname);
     if (path === '/') path = '/index.html';
     const file = join(root, normalize(path));
     if (!file.startsWith(root.endsWith(sep) ? root : root + sep)) throw new Error('outside root');

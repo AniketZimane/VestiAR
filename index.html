@@ -63,6 +63,38 @@
   <p class="hint">Sizes use sample charts. Estimates, not tailor measurements.</p>
 </section>
 </main>
+<section class="panel linkPanel">
+  <h2>4. Try a garment from a shopping link</h2>
+  <div class="linkGrid">
+    <div>
+      <label>Product page or picture link<input id="linkUrl" type="url" placeholder="https://…"></label>
+      <button id="linkGo" class="primary">Get garment</button>
+      <div id="linkThumbs"></div>
+      <label>Shop blocks the link? Upload a screenshot of the garment<input id="linkFile" type="file" accept="image/*"></label>
+      <label>This garment is a<select id="linkType"><option value="top">Top</option><option value="bottom">Trousers / skirt</option><option value="dress">Dress</option></select></label>
+      <canvas id="linkCut" aria-label="Cut-out garment"></canvas>
+      <button id="linkFabric">Use its fabric on the 3D model</button>
+    </div>
+    <div>
+      <label>Your front photo<input id="linkPhoto" type="file" accept="image/*"></label>
+      <button id="linkCamera">Open mirror camera</button> <button id="linkStop">Stop camera</button>
+      <label>Preview style<select id="linkMode"><option value="worn">On my clothes (most realistic)</option><option value="shape">Full garment shape</option><option value="sticker">Simple picture overlay</option></select></label>
+      <label>Cut of the garment<select id="linkFit"><option value="1">Body-fit</option><option value="1.1" selected>Regular</option><option value="1.25">Loose</option></select></label>
+      <label>Shop's size chart, chest in cm (hip for trousers)<input id="linkChart" placeholder="38=102, 40=108, 42=114"></label>
+      <div id="linkSizes" class="sizes"></div>
+      <p id="linkAdvice" class="advice" role="status"></p>
+      <label>Width<input id="linkWidth" type="range" min="0.6" max="1.6" step="0.02" value="1"></label>
+      <label>Length<input id="linkLength" type="range" min="0.6" max="1.6" step="0.02" value="1"></label>
+      <p class="hint">Runs on your device, no key needed. Works best with a flat, front-on garment picture and a front photo in fitted clothes.</p>
+      <label class="consent"><input id="linkConsent" type="checkbox"> I am 18 or over, this is my own photo, and I agree to upload it to FASHN.</label>
+      <button id="linkAI" class="primary" disabled>Create realistic AI try-on</button>
+      <p id="linkAIHint" class="hint"></p>
+    </div>
+    <div><canvas id="linkCanvas" width="640" height="400"></canvas><video id="linkVideo" muted playsinline hidden></video>
+      <p id="linkStatus" class="status" role="status">Paste a link to start.</p></div>
+  </div>
+</section>
 <script type="module" src="js/app.js"></script>
+<script type="module" src="js/linktryon.js"></script>
 </body>
 </html>

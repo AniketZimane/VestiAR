@@ -14,6 +14,22 @@ The first scan downloads Google's pose model. To run offline, save
 `pose_landmarker_full.task` (MediaPipe Pose Landmarker, "Full") into `models/`.
 Phones need HTTPS for the camera, so host it on an HTTPS site to test on a phone.
 
+## Try from a shopping link
+Paste a product page or picture link, pick the picture, then add your photo or open the camera.
+Some shops block automated requests; upload a screenshot of the garment in that case.
+
+**Smart fit** (`js/warp.js`, no key needed) finds the garment's shoulders, underarms, sleeves or legs and hem,
+warps each part to your pose with a triangle mesh, sizes it from your measurements, applies your photo's
+lighting and keeps face, hair and forearms in front. It is geometry, not a generative model: it does not
+invent folds, and it cannot remove old clothing that sticks out past the new garment.
+
+Optional: for an AI-generated picture, create a key at fashn.ai (paid per image) and start with:
+
+    FASHN_API_KEY=your_key npm start                 # macOS / Linux
+    $env:FASHN_API_KEY="your_key"; npm start         # Windows PowerShell
+
+Your photo is uploaded to FASHN only when you click that button. Keep the key out of your code.
+
 ## Capture tips
 - Fitted clothes, plain background, good light, whole body including feet in frame.
 - Camera at waist height, 2 to 3 m away, arms slightly away from the body.
@@ -30,6 +46,7 @@ Phones need HTTPS for the camera, so host it on an HTTPS site to test on a phone
 | js/garment.js | 3D garments and fit-map colours |
 | js/fit.js | Ease per area and size recommendation |
 | js/viewer.js | Rotatable 3D view |
+| js/linktryon.js, js/cutout.js, lib/ | Shopping link try-on |
 | js/ar.js | Live camera overlay |
 | js/segment.js, js/retexture.js, js/mirror.js | Mirror mode: new fabric on your real clothes |
 | js/app.js | Connects the UI to the modules |
